@@ -1,473 +1,128 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>KyB — Se não for .com, será .fora</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Bricolage+Grotesque:wght@500;700;800&family=Geist+Mono:wght@400;500&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"/>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-[data-theme="light"]{--bg:#faf9f7;--bg2:#f2f0ec;--surf:#ffffff;--ink:#0d0c0a;--ink2:#3e3c36;--ink3:#8a8276;--ac:#d82b50;--acl:#ff5f7e;--bd:rgba(13,12,10,0.08);--bd2:rgba(13,12,10,0.04);--tc:#d82b50;--shadow-sm:0 2px 8px rgba(13,12,10,0.06);--shadow-md:0 12px 32px rgba(13,12,10,0.08);--shadow-lg:0 20px 48px rgba(216,43,80,0.15);}
-[data-theme="dark"]{--bg:#0a0908;--bg2:#131110;--surf:#1a1815;--ink:#f2ede6;--ink2:#a89f96;--ink3:#6a6258;--ac:#f0354d;--acl:#ff6b85;--bd:rgba(242,237,230,0.12);--bd2:rgba(242,237,230,0.06);--tc:#ff6b85;--shadow-sm:0 2px 8px rgba(0,0,0,0.3);--shadow-md:0 12px 32px rgba(0,0,0,0.4);--shadow-lg:0 20px 48px rgba(240,53,77,0.25);}
-html{scroll-behavior:smooth;}
-body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;transition:background .35s cubic-bezier(.4,.0,.2,1),color .35s cubic-bezier(.4,.0,.2,1);}
-::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg2);} ::-webkit-scrollbar-thumb{background:var(--ac);border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:var(--acl);}
-
-/* HEADER */
-header{position:fixed;top:0;left:0;right:0;z-index:200;height:4.5rem;padding:0 3.5rem;display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--bd2);transition:background .3s cubic-bezier(.4,.0,.2,1),border-color .3s cubic-bezier(.4,.0,.2,1),box-shadow .3s ease;box-shadow:0 0 0 transparent;}
-header.sc{backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:var(--shadow-sm);background:rgba(250,249,247,.85);border-bottom-color:var(--bd);}
-[data-theme="dark"] header.sc{background:rgba(10,9,8,.9);}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3125rem;letter-spacing:-.0375rem;color:var(--ink);display:flex;align-items:center;gap:.5rem;transition:color .3s;text-decoration:none;}
-.logo:hover{color:var(--ac);}
-.ldot{width:.5rem;height:.5rem;border-radius:50%;background:var(--ac);margin-bottom:.125rem;transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
-.logo:hover .ldot{transform:scale(1.2) rotate(180deg);}
-nav{display:flex;gap:2.5rem;}
-nav a{font-size:.8125rem;font-weight:600;color:var(--ink3);text-decoration:none;transition:color .2s;letter-spacing:.02em;position:relative;}
-nav a::after{content:'';position:absolute;bottom:-.25rem;left:0;width:0;height:1.5px;background:var(--ac);transition:width .3s cubic-bezier(.34,1.56,.64,1);}
-nav a:hover::after{width:100%;}
-nav a:hover{color:var(--ac);}
-.hr{display:flex;align-items:center;gap:1rem;}
-.mbtn{display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1.5px solid var(--bd);border-radius:50%;width:2.375rem;height:2.375rem;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-size:1rem;}
-.mbtn:hover{border-color:var(--ac);background:rgba(216,43,80,.06);transform:scale(1.08);}
-
-/* HERO */
-.hero{min-height:100vh;padding-top:4.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--bg);padding-left:5rem;padding-right:5rem;gap:0;}
-.hl{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:53.75rem;width:100%;padding:4.5rem 0 2.5rem;}
-.etag{display:inline-flex;align-items:center;gap:.625rem;font-family:'Geist Mono',monospace;font-size:.625rem;font-weight:600;color:var(--tc);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2.25rem;}
-.etag::before{content:'';width:1.25rem;height:1.5px;background:var(--ac);border-radius:1px;}
-.h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.25rem,4.5vw,3.875rem);line-height:1.15;letter-spacing:-.03em;color:var(--ink);margin:0 0 1.5rem 0;text-align:center;}
-.h1 .highlight{font-family:'Merriweather',serif;font-style:italic;font-weight:400;letter-spacing:0;}
-.hsub{font-family:'Merriweather',serif;font-size:1rem;font-weight:400;color:var(--ink2);max-width:35rem;line-height:1.75;margin-bottom:1.5rem;letter-spacing:-.01em;text-align:center;}
-.highlight{color:var(--ac);font-weight:700;}
-.rule{display:none;}
-.reas{display:none;}
-.btns{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
-.bp{display:inline-flex;align-items:center;gap:.625rem;font-family:'Bricolage Grotesque',sans-serif;font-size:.875rem;font-weight:700;letter-spacing:-.01em;padding:.9375rem 2.125rem;background:var(--ac);color:#fff;border:none;border-radius:.5rem;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
-.bp::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-100%);transition:transform .5s;}
-.bp:hover::before{transform:translateX(100%);}
-.bp:hover{transform:translateY(-2px);box-shadow:0 20px 48px rgba(216,43,80,.35);opacity:.98;}
-.bp:active{transform:translateY(0);}
-.bp .ar{transition:transform .3s cubic-bezier(.34,1.56,.64,1);display:inline-block;}
-.bp:hover .ar{transform:translateX(5px);}
-.bg{display:none;}
-.stats{display:none;}
-.sn{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2.5rem;letter-spacing:-.04em;color:var(--ink);line-height:1;margin-bottom:.375rem;transition:transform .3s;}
-.sn:hover{transform:translateY(-2px);}
-.sn em{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:.7em;color:var(--ac);}
-.sl{font-size:.75rem;font-weight:600;color:var(--ink3);line-height:1.5;letter-spacing:.02em;}
-
-/* HERO BOTTOM (benefit showcase) */
-.hr2{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:0 0 4.5rem;width:100%;}
-.benefit-showcase{width:100%;max-width:35rem;background:transparent;padding:1.5rem;display:flex;align-items:center;justify-content:center;}
-.showcase-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;font-family:'Geist Mono',monospace;font-size:.6875rem;text-transform:uppercase;color:var(--ink3);letter-spacing:0.1em;}
-.showcase-dot{width:.375rem;height:.375rem;background:var(--ac);border-radius:50%;animation:pulse-dot 1.5s ease-in-out infinite;}
-@keyframes pulse-dot{0%,100%{opacity:0.5;transform:scale(1);}50%{opacity:1;transform:scale(1.3);}}
-.benefit-list{position:relative;height:14rem;width:100%;overflow:hidden;background:transparent;}
-.benefit-card{position:absolute;top:50%;left:0;right:0;margin-top:-2.5rem;height:5rem;display:flex;align-items:center;justify-content:center;gap:.875rem;padding:0 1.5rem;background:transparent;transition:all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);transform:translateY(240%) scale(0.8);opacity:0;pointer-events:none;}
-.benefit-card.hidden-top{transform:translateY(-240%) scale(0.8);opacity:0;}
-.benefit-card.hidden-bottom{transform:translateY(240%) scale(0.8);opacity:0;}
-.benefit-card.prev{transform:translateY(-110%) scale(0.9);opacity:0.25;pointer-events:none;}
-.benefit-card.next{transform:translateY(110%) scale(0.9);opacity:0.25;pointer-events:none;}
-.benefit-card.active{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;z-index:2;}
-
-
-
-.benefit-icon{font-size:1.25rem;line-height:1;margin-top:.125rem;}
-.benefit-info{display:flex;flex-direction:column;gap:.125rem;text-align:center;align-items:center;}
-.benefit-title{font-family:'Bricolage Grotesque',sans-serif;font-size:.875rem;font-weight:700;color:var(--ink);}
-.benefit-desc{font-size:.75rem;color:var(--ink2);line-height:1.5;}
-
-/* TICKER */
-.ticker{background:var(--ac);padding:.875rem 0;overflow:hidden;display:flex;}
-.tt{display:flex;animation:tk 28s linear infinite;white-space:nowrap;}
-.tt span{font-family:'Bricolage Grotesque',sans-serif;font-size:.8125rem;font-weight:700;color:#fff;padding:0 2rem;display:flex;align-items:center;gap:1.25rem;letter-spacing:.02em;}
-.tt span::after{content:'◆';font-size:.375rem;opacity:.5;}
-@keyframes tk{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-/* SECTIONS */
-.sec{padding:5rem 2rem;transition:background .35s cubic-bezier(.4,.0,.2,1);}
-.sa{background:var(--bg2);}
-.wrap{max-width:72.5rem;margin:0 auto;width:100%;}
-.stop{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.5rem;margin-bottom:5rem;max-width:72.5rem;margin-left:auto;margin-right:auto;width:100%;}
-.ey{display:inline-flex;align-items:center;justify-content:center;gap:.625rem;font-family:'Geist Mono',monospace;font-size:.625rem;font-weight:700;color:var(--tc);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.25rem;}
-.ey::before{content:'';width:1.125rem;height:1.5px;background:var(--ac);border-radius:1px;}
-.sh{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em;font-size:clamp(2rem,3.5vw,3.25rem);line-height:1.05;color:var(--ink);}
-.sh .em{font-family:'Merriweather',serif;font-weight:400;font-style:italic;font-size:.9em;color:var(--ac);letter-spacing:-.01em;animation:soft-float 3.2s ease-in-out infinite;}
-@keyframes soft-float{0%,100%{transform:translateY(0);opacity:.95;}50%{transform:translateY(-6px);opacity:1;}}
-.sd{font-size:1rem;font-weight:500;color:var(--ink2);line-height:1.75;letter-spacing:-.01em;}
-.sd strong{color:var(--ink);font-weight:700;}
-
-/* CVF */
-.cvf{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--bd);border-radius:1.5rem;overflow:hidden;max-width:72.5rem;margin:0 auto;}
-.cc{padding:3.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;}
-.cc.com{background:#0d0c0a;border-right:1px solid rgba(255,255,255,.07);}
-.cc.fora{background:var(--surf);color:var(--ink);}
-.ct{font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:10px;}
-.com .ct{color:#ff7a92;}.com .ct::before{content:'';width:1rem;height:1.5px;background:#ff7a92;border-radius:1px;}
-.fora .ct{color:var(--ink3);}.fora .ct::before{content:'';width:1rem;height:1.5px;background:var(--ink3);border-radius:1px;}
-.ch{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.04em;line-height:1;margin-bottom:.5rem;}
-.com .ch{color:#fff;}.fora .ch{color:var(--ink);}
-.ch .em{font-family:'Merriweather',serif;font-weight:400;font-style:italic;display:block;font-size:.52em;letter-spacing:0;margin-top:.375rem;}
-.com .ch .em{color:#ff7a92;}.fora .ch .em{color:var(--ink3);}
-.csub{text-align:left;font-size:.9375rem;font-weight:500;line-height:1.7;margin-bottom:2rem;}
-.com .csub{text-align:left;color:rgba(255,255,255,.48);}.fora .csub{text-align:left;color:var(--ink2);}
-.clist{display:flex;flex-direction:column;gap:.75rem;align-items:flex-start;text-align:left;}
-.ci{display:flex;flex-direction:row;align-items:flex-start;text-align:left;gap:.875rem;padding-bottom:.75rem;border-bottom:1px solid;font-size:.875rem;font-weight:600;line-height:1.6;}
-.ci:last-child{border-bottom:none;padding-bottom:0;}
-.com .ci{border-color:rgba(255,255,255,.07);color:rgba(255,255,255,.74);}
-.fora .ci{border-color:var(--bd);color:var(--ink2);}
-.cdot{width:.4375rem;height:.4375rem;border-radius:50%;margin-top:.3125rem;flex-shrink:0;}
-.com .cdot{background:#ff7a92;}.fora .cdot{background:var(--ink3);}
-
-/* PROBLEMS */
-.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--bd);background:var(--bd);border-radius:1.25rem;overflow:hidden;max-width:72.5rem;margin:0 auto;}
-.pc{background:var(--bg);padding:2.75rem 2.25rem;position:relative;overflow:hidden;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;align-items:center;text-align:center;}
-[data-theme="dark"] .pc{background:var(--bg2);}
-.pc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
-.pc:hover{background:var(--surf);transform:translateY(-2px);}
-.pc:hover::after{transform:scaleX(1);}
-.pnum{font-size:1.75rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;}
-.pio{font-size:1.75rem;}
-.pti{text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.125rem;letter-spacing:-.03em;color:var(--ink);margin-bottom:.875rem;line-height:1.15;}
-.pde{text-align:left;font-size:.875rem;font-weight:500;color:var(--ink2);line-height:1.7;}
-.pal{margin-top:2.5rem;background:#0d0c0a;border-radius:1.25rem;padding:2.75rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;max-width:72.5rem;margin:2.5rem auto 0;}
-.palq{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.125rem,1.8vw,1.625rem);color:#fff;line-height:1.3;max-width:38.75rem;letter-spacing:-.03em;}
-.palq .em-quote{font-family:'Merriweather',serif;font-weight:400;font-style:italic;color:#ff7a92;font-size:.95em;letter-spacing:0;}
-.palb{flex-shrink:0;font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;color:#ff7a92;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid rgba(255,107,133,.35);border-radius:100px;padding:.6875rem 1.25rem;white-space:nowrap;transition:all .3s cubic-bezier(.34,1.56,.64,1);}
-.palb:hover{background:rgba(255,107,133,.1);transform:scale(1.05);}
-
-/* METHOD */
-.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:1.25rem;overflow:hidden;max-width:72.5rem;margin:0 auto;}
-.mc{background:var(--bg);padding:3.25rem 2.75rem;position:relative;transition:all .3s cubic-bezier(.34,1.56,.64,1);}
-[data-theme="dark"] .mc{background:var(--bg2);}.mc:hover{background:var(--surf);transform:translateY(-3px);}
-.mle{position:absolute;top:2.25rem;right:2.25rem;font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:6rem;line-height:1;color:var(--ac);opacity:.08;pointer-events:none;user-select:none;transition:opacity .3s;}
-.mc:hover .mle{opacity:.12;}
-.mtg{font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.75rem;}
-.mti{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.875rem;letter-spacing:-.04em;color:var(--ink);margin-bottom:.625rem;text-align:center;}
-.msu{font-family:'Merriweather',serif;font-size:.8125rem;font-style:italic;font-weight:400;color:var(--ac);margin-bottom:1.125rem;letter-spacing:.01em;text-align:center;}
-.mde{font-size:.875rem;font-weight:500;color:var(--ink2);line-height:1.8;text-align:left;}
-.mde p{margin-bottom:.75rem;}
-.mde p:last-child{margin-bottom:0;}
-.mde strong{color:var(--ink);}
-
-/* SERVICES */
-.svg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-bottom:4rem;max-width:72.5rem;margin-left:auto;margin-right:auto;}
-.sv{display:flex;flex-direction:column;border:1.5px solid var(--bd);border-radius:1.5rem;overflow:hidden;background:var(--surf);transition:all .4s cubic-bezier(.34,1.56,.64,1);}
-.sv:hover{border-color:var(--ac);transform:translateY(-8px);box-shadow:var(--shadow-lg);}
-.svh{background:#0d0c0a;padding:3rem;position:relative;overflow:hidden;text-align:center;}
-.svhg{position:absolute;font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:7.5rem;color:rgba(255,255,255,.04);bottom:-.75rem;right:-.75rem;line-height:1;pointer-events:none;user-select:none;white-space:nowrap;}
-.svbd{display:inline-block;font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;color:#ff7a92;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,107,133,.35);border-radius:100px;padding:.4375rem 1rem;margin-bottom:1.5rem;}
-.svt{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.625rem,2.5vw,2.25rem);color:#fff;line-height:1.05;letter-spacing:-.04em;margin-bottom:.625rem;}
-.svtg{font-size:.875rem;font-weight:500;color:rgba(255,255,255,.42);letter-spacing:.01em;}
-.svb{display:flex;flex-direction:column;flex-grow:1;padding:2.75rem;text-align:center;}
-.svd{text-align:left;font-size:.9375rem;font-weight:500;color:var(--ink2);line-height:1.75;margin-bottom:1.75rem;letter-spacing:-.01em;}
-.svil{display:flex;flex-direction:column;gap:.625rem;margin-bottom:2.25rem;align-items:flex-start;text-align:left;}
-.svit{display:flex;flex-direction:row;align-items:flex-start;text-align:left;gap:.875rem;padding-bottom:.625rem;border-bottom:1px solid var(--bd2);font-size:.875rem;font-weight:600;color:var(--ink2);}
-.svit:last-child{border-bottom:none;padding-bottom:0;}
-.svdt{width:.4375rem;height:.4375rem;border-radius:50%;background:var(--ac);margin-top:.3125rem;flex-shrink:0;}
-.svf{margin-top:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.25rem;padding-top:2rem;border-top:1px solid var(--bd);}
-.svpr{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.625rem;letter-spacing:-.03em;color:var(--ink);}
-.svpr small{font-size:.8125rem;color:var(--ink3);font-weight:600;}
-.bsv{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bricolage Grotesque',sans-serif;font-size:.8125rem;font-weight:700;letter-spacing:-.01em;padding:.75rem 1.375rem;border:1.5px solid var(--ink);color:var(--ink);background:transparent;border-radius:.5rem;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;}
-.bsv:hover{background:var(--ink);color:var(--surf);transform:translateY(-2px);}
-
-/* COMP */
-.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:72.5rem;margin:0 auto;}
-.cp2{padding:2rem;border:1.5px solid var(--bd);border-radius:1rem;background:var(--surf);transition:all .3s cubic-bezier(.34,1.56,.64,1);}
-.cp2:hover{border-color:var(--ac);transform:translateY(-4px);box-shadow:var(--shadow-md);}
-.cico{font-size:1.75rem;margin-bottom:1.125rem;display:block;}
-.cti{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.125rem;letter-spacing:-.03em;color:var(--ink);margin-bottom:.25rem;}
-.csu{font-size:.75rem;font-weight:700;color:var(--ac);margin-bottom:.625rem;letter-spacing:.02em;}
-.cde{font-size:.8125rem;font-weight:500;color:var(--ink2);line-height:1.65;}
-
-/* SOBRE */
-.sobre{padding:8rem 5rem;display:flex;align-items:center;}
-.sob-grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2rem;max-width:72.5rem;margin:0 auto;width:100%;}
-.sob-img{width:100%;aspect-ratio:1;background:linear-gradient(135deg,rgba(240,53,77,.12),rgba(240,53,77,.06));border-radius:1.25rem;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:5rem;color:var(--ink3);}
-.sob-tx{display:flex;flex-direction:column;gap:1.25rem;}
-.sob-h{display:flex;flex-direction:column;align-items:center;}
-.sob-tt{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.75rem,3vw,2.625rem);letter-spacing:-.04em;color:var(--ink);line-height:1.1;}
-.sob-sub{font-size:.8125rem;font-weight:700;color:var(--ac);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
-.sob-main{text-align:left;font-size:1rem;font-weight:500;color:var(--ink2);line-height:1.8;letter-spacing:-.01em;}
-.sob-main strong{color:var(--ink);font-weight:700;}
-
-/* CTA */
-.ctas{padding:8.75rem 2rem;background:#0d0c0a;position:relative;overflow:hidden;text-align:center;}
-.ctas::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(240,53,77,.14) 0%,transparent 65%);pointer-events:none;}
-.ctabg{position:absolute;font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:20rem;color:rgba(255,255,255,.02);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:-.05em;}
-.ctai{position:relative;z-index:1;max-width:42.5rem;margin:0 auto;}
-.ctae{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;color:#ff7a92;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2rem;}
-.ctae::before,.ctae::after{content:'';width:1.5rem;height:1.5px;background:#ff7a92;opacity:.4;border-radius:1px;}
-.ctah{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em;font-size:clamp(2.25rem,4.5vw,4rem);line-height:1;color:#fff;margin-bottom:.75rem;}
-.ctah .em{display:block;font-family:'Merriweather',serif;font-weight:400;font-style:italic;font-size:.85em;color:#ff7a92;}
-.ctasub{font-size:1.0625rem;font-weight:500;color:rgba(255,255,255,.38);line-height:1.7;margin:1.875rem 0 3.25rem;letter-spacing:-.01em;}
-.bctam{display:inline-flex;align-items:center;gap:.75rem;font-family:'Bricolage Grotesque',sans-serif;font-size:.9375rem;font-weight:700;padding:1.125rem 2.75rem;background:var(--ac);color:#fff;border:none;border-radius:.5rem;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);margin-bottom:1.5rem;letter-spacing:.01em;max-width:22.5rem;}
-.bctam:hover{transform:translateY(-3px);box-shadow:0 1.5rem 3.5rem rgba(240,53,77,.45);opacity:.94;}
-.ctarl{display:flex;align-items:center;gap:1.25rem;margin:2rem 0;}
-.ctarl::before,.ctarl::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07);}
-.ctarl span{font-family:'Geist Mono',monospace;font-size:10px;color:rgba(255,255,255,.2);letter-spacing:.1em;text-transform:uppercase;font-weight:700;}
-.ctalk{font-size:.875rem;font-weight:500;color:rgba(255,255,255,.3);}
-.ctalk a{color:rgba(255,255,255,.54);text-decoration:underline;text-underline-offset:4px;transition:color .2s;font-weight:600;}
-.ctalk a:hover{color:#ff7a92;}
-
-/* FOOTER */
-footer{background:#0a0908;border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 0;}
-.footer-wrap{flex-direction:column;justify-content:center;max-width:72.5rem;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;width:100%;}
-.fl{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.0625rem;color:rgba(255,255,255,.35);letter-spacing:-.02em;}
-.fln{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
-.fbtn{display:inline-flex;align-items:center;justify-content:center;padding:0.625rem 1.5rem;border:1px solid rgba(255,255,255,0.15);border-radius:2rem;color:rgba(255,255,255,0.7);text-decoration:none;transition:all 0.3s;background:transparent;font-weight:600;font-size:0.8125rem;}
-.fbtn:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.4);transform:translateY(-2px);}
-.fln a{font-size:.8125rem;font-weight:600;color:rgba(255,255,255,.24);text-decoration:none;transition:color .2s;letter-spacing:.01em;}
-.fln a:hover{color:rgba(255,255,255,.65);}
-.fcp{font-family:'Geist Mono',monospace;font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.02em;}
-
-/* REVEAL */
-.rv{opacity:0;transform:translateY(1.75rem);transition:opacity .8s cubic-bezier(.34,1.56,.64,1),transform .8s cubic-bezier(.34,1.56,.64,1);}
-.rv.in{opacity:1;transform:translateY(0);}
-.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}
-
-/* RESPONSIVE */
-@media(max-width:1200px){.hero{padding-left:2.5rem;padding-right:2.5rem;}.hr2{padding:0 2.5rem 3.5rem;}.sec{padding:4rem 2.5rem;}.stop{grid-template-columns:1fr;gap:2.5rem;}.pg{grid-template-columns:1fr 1fr;}.mg{grid-template-columns:1fr;}.cvf{grid-template-columns:1fr;}.svg{grid-template-columns:1fr;}.cg{grid-template-columns:1fr 1fr;}.ctas{padding:6rem 2.5rem;}.pal{flex-direction:column;text-align:center;padding:2.5rem;}.sobre{padding:4rem 2.5rem;}.sob-grid{grid-template-columns:1fr;gap:2rem;padding:0;}}
-@media(max-width:700px){header{padding:0 1.25rem;height:4rem;}nav{display:none;}.hero{padding-left:1.25rem;padding-right:1.25rem;}.hl{padding:3rem 0 2rem;}.hr2{padding:0 0 3rem;}.sec{padding:4rem 1.25rem;}.stop{gap:2rem;margin-bottom:3.5rem;}.pg{grid-template-columns:1fr;}.cg{grid-template-columns:1fr;}.cc{padding:2.5rem 1.75rem;}.mc{padding:2.25rem 1.75rem;}.svh{padding:2rem;}.svb{padding:1.75rem;}.ctas{padding:4.5rem 1.25rem;}footer{padding:1.75rem 0;}.footer-wrap{flex-direction:column;justify-content:center;flex-direction:column;text-align:center;padding:0 1.25rem;}.btns{justify-content:center;width:100%;}.bp{width:100%;max-width:21.25rem;}.sobre{padding:4rem 1.25rem;}.sob-grid{padding:0;}}
-
-/* CONTACT LINKS */
-.contact-link { display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.7); text-decoration: none; transition: all 0.3s; width: 100%; max-width: 350px; margin-bottom: 0.5rem; }
-.contact-link:hover { color: #fff; }
-.contact-icon { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: transparent; transition: all 0.3s; flex-shrink: 0; }
-.contact-link:hover .contact-icon { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); transform: translateY(-2px); }
-.contact-icon svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-.contact-text { font-size: 1rem; font-weight: 600; font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método SER.com: conteúdo com motivo, para empresa que quer vender</title>
+<meta name="description" content="O método da KyB para a sua empresa saber o que postar, gravar com roteiro pronto e entender o que trouxe cliente.">
+<link rel="canonical" href="https://kyb-website-phi.vercel.app/">
+<meta name="theme-color" content="#56202f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Seu feed está bonito. E o WhatsApp, quieto.">
+<meta property="og:description" content="Conheça o Método SER.com, da KyB.">
+<meta property="og:url" content="https://kyb-website-phi.vercel.app/">
+<meta property="og:image" content="https://kyb-website-phi.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/merriweather-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header id="hdr">
-  <a href="#" class="logo"><div class="ldot"></div>KyB</a>
-  <nav><a href="#metodo">Método</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
-  <div class="hr">
-    <button class="mbtn" id="mb" aria-label="Alternar tema"><span id="mico">☀️</span></button>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hl">
-    <h1 class="h1">Deixe de ser <span class="highlight">invisível</span> e transforme seu Instagram em uma <span class="highlight">máquina de captar clientes</span></h1>
-    <p class="hsub">Enquanto você não aparece na sua rede social, seu cliente está comprando de quem aparece.</p>
-    <div class="btns">
-      <button class="bp">Quero clientes prontos para comprar <span class="ar">→</span></button>
-    </div>
-  </div>
-  <div class="hr2">
-    <div class="benefit-showcase">
-      <div class="benefit-list">
-        <div class="benefit-card active">
-          <div class="benefit-info">
-            <span class="benefit-title">Clientes Qualificados</span>
-            <span class="benefit-desc">Eles vêm até você prontos para comprar, sem choro por descontos.</span>
-          </div>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<main id="conteudo">
+  <div class="capa">
+    <header class="caixa topo-linha">
+      <a class="marca" href="https://kyb-oficial.vercel.app">KyB</a>
+      <a class="topo-link" href="#comecar">Quero o método</a>
+    </header>
+    <section class="caixa abertura">
+      <h1><span><span>Seu feed está bonito.</span></span> <span><span>E o WhatsApp, quieto.</span></span></h1>
+      <div class="abertura-corpo">
+        <div class="entra">
+          <p class="lead">O Método SER.com dá um motivo para cada post da sua empresa. Você sabe o que falar, grava com roteiro pronto e descobre o que trouxe cliente.</p>
+          <a class="botao claro" href="#comecar">Quero o método na minha empresa</a>
         </div>
-        <div class="benefit-card">
-          <div class="benefit-info">
-            <span class="benefit-title">Receita Crescendo</span>
-            <span class="benefit-desc">Ticket médio maior, mais contratos fechados e caixa previsível.</span>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-info">
-            <span class="benefit-title">Vídeos que Vendem</span>
-            <span class="benefit-desc">Formato estratégico para o Instagram focado em atração real.</span>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-info">
-            <span class="benefit-title">Posicionamento Único</span>
-            <span class="benefit-desc">Deixe de ser invisível para se tornar referência número um do nicho.</span>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-info">
-            <span class="benefit-title">Valorização de Marca</span>
-            <span class="benefit-desc">Cobre o preço justo pelo valor que você realmente entrega ao cliente.</span>
-          </div>
+        <div class="semana entra depois">
+          <p id="semana-titulo">Uma semana do método para quem tem</p>
+          <div class="ramos" id="ramos" role="group" aria-labelledby="semana-titulo"></div>
+          <ol id="posts" aria-live="polite"></ol>
         </div>
       </div>
-    </div>
+    </section>
   </div>
-</section>
 
-<div class="ticker">
-  <div class="tt">
-    <span>Faturamento crescente</span><span>Clientes que procuram</span><span>Preço justo</span><span>Identidade forte</span><span>Venda todo dia</span><span>Autoridade no nicho</span><span>Receita mensal</span><span>Contrato fechado</span><span>Credibilidade real</span><span>Reconhecimento</span>
-    <span>Faturamento crescente</span><span>Clientes que procuram</span><span>Preço justo</span><span>Identidade forte</span><span>Venda todo dia</span><span>Autoridade no nicho</span><span>Receita mensal</span><span>Contrato fechado</span><span>Credibilidade real</span><span>Reconhecimento</span>
-  </div>
-</div>
+  <section class="dores caixa">
+    <h2>Você já falou alguma dessas?</h2>
+    <ul>
+      <li>“Não sei o que postar e não tenho tempo para gravar.”</li>
+      <li>“Já paguei alguém, ficou bonito e não vendeu nada.”</li>
+      <li>“Meu concorrente aparece em todo lugar e eu não.”</li>
+      <li>“O cliente pesquisa minha empresa e não acha nada que passe confiança.”</li>
+    </ul>
+    <p class="virada">Isso não é preguiça nem falta de talento. É post sem plano. E post sem plano cansa você e não convence ninguém.</p>
+  </section>
 
-<section class="sec rv">
-  <div class="cvf">
-    <div class="cc com">
-      <div class="ch">.com<span class="em">Aparece. Vende. Escala.</span></div>
-      <p class="csub">Quem tem posicionamento digital não compete por preço, compete por autoridade. E autoridade não tem concorrente direto.</p>
-      <div class="clist">
-        <div class="ci"><div class="cdot"></div>Cliente chega pronto pra comprar sem negociação</div>
-        <div class="ci"><div class="cdot"></div>Cobra o preço que merece sem ser questionado</div>
-        <div class="ci"><div class="cdot"></div>Conteúdo vende enquanto você dorme</div>
-        <div class="ci"><div class="cdot"></div>Referência no nicho sem precisar convencer ninguém</div>
-        <div class="ci"><div class="cdot"></div>Fecha contratos com marcas todo mês</div>
+  <section class="ser" id="metodo">
+    <div class="caixa"><h2>Todo conteúdo passa por três perguntas</h2></div>
+    <div class="caixa ser-grade">
+      <div class="letra" aria-hidden="true"><div class="letra-fita"><span>S</span><span>E</span><span>R</span></div></div>
+      <div class="ser-textos">
+        <article><h3><span aria-hidden="true">S</span>Sincero</h3><p class="pergunta">Isso é a sua empresa de verdade?</p><p>Nada de frase pronta nem cara de anúncio. Quem compra quer ver quem atende, como faz e por que faz assim.</p></article>
+        <article><h3><span aria-hidden="true">E</span>Estratégico</h3><p class="pergunta">Para que serve este post?</p><p>Cada um tem um trabalho: fazer a pessoa achar você, confiar em você ou chamar você. Sem trabalho, não vai para o ar.</p></article>
+        <article><h3><span aria-hidden="true">R</span>Rentável</h3><p class="pergunta">Trouxe conversa?</p><p>A gente olha contato, orçamento e venda. O que traz cliente fica. O que só traz curtida sai.</p></article>
       </div>
     </div>
-    <div class="cc fora">
-      <div class="ch">.fora<span class="em">Invisível. Substituído. Esquecido.</span></div>
-      <p class="csub">Sem estratégia digital, você depende de indicação, abaixa o preço para fechar, e assiste a concorrência crescer com metade do seu talento.</p>
-      <div class="clist">
-        <div class="ci"><div class="cdot"></div>Ninguém te encontra quando está pronto para comprar</div>
-        <div class="ci"><div class="cdot"></div>Aceita qualquer preço porque precisa fechar</div>
-        <div class="ci"><div class="cdot"></div>100% dependente de indicação para sobreviver</div>
-        <div class="ci"><div class="cdot"></div>Concorrente medíocre fecha seus clientes todo dia</div>
-        <div class="ci"><div class="cdot"></div>Trabalha mais, ganha menos todo mês igual</div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec sa">
-  <div class="stop rv"><div><h2 class="sh">Você está pagando caro<br>por <span class="em">não aparecer.</span></h2></div></div>
-  <div class="pg rv">
-    <div class="pc"><div class="pnum"><span class="pio">👻</span></div><div class="pti">Ninguém sabe que você existe</div><div class="pde">Você faz trabalho excelente, mas o cliente que precisa não te encontra. Alguém com posicionamento está faturando o que é seu.</div></div>
-    <div class="pc"><div class="pnum"><span class="pio">🎬</span></div><div class="pti">Seu vídeo não tem o formato certo</div><div class="pde">Você grava, posta no Instagram e nada acontece. Cada rede tem seu formato. Descobrir qual é o seu formato criativo é o segredo. Sem ele, o vídeo perfeito desaparece.</div></div>
-    <div class="pc"><div class="pnum"><span class="pio">💸</span></div><div class="pti">Cobrando metade do que vale</div><div class="pde">Você entrega R$5.000 e cobra R$1.500 porque o cliente não enxerga o valor. Posicionamento resolve isso em 30 dias.</div></div>
-    <div class="pc"><div class="pnum"><span class="pio">⏳</span></div><div class="pti">Sem saber por onde começar</div><div class="pde">Sabe que precisa mudar. Mas trava. Essa paralisia custa contratos e dinheiro todo dia que passa.</div></div>
-  </div>
-  <div class="pal rv" style="display: flex; justify-content: center; text-align: center; padding: 6rem 1.5rem; margin-top: 3rem; margin-bottom: 3rem;">
-    <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: -0.02em; max-width: 800px; margin: 0 auto;">Enquanto você lê isso, seu concorrente está fechando <span style="color: var(--ac); font-style: italic;">o cliente que deveria ser seu.</span></p>
-  </div>
-</section>
+  <section class="etapas">
+    <div class="caixa">
+      <h2>Como o método entra na sua empresa</h2>
+      <ol class="linhas">
+        <li><h3>Análise</h3><p>Olho seu perfil, seus concorrentes e o que o seu cliente pergunta antes de comprar.</p><p class="recebe"><b>Você recebe</b> um raio X do que funciona e do que está atrapalhando.</p></li>
+        <li><h3>Estrutura</h3><p>Defino temas, formatos, bio e destaques. E escrevo os roteiros do mês.</p><p class="recebe"><b>Você recebe</b> o calendário e os roteiros prontos para gravar.</p></li>
+        <li><h3>Produção</h3><p>Você grava com a minha direção. No fim do mês, a gente vê o que trouxe cliente e ajusta.</p><p class="recebe"><b>Você recebe</b> um relatório que dá para entender sem dicionário.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<section class="sec" id="metodo">
-  <div class="stop rv"><div><h2 class="sh">O método <span class="em">SER.com</span></h2><p class="sd" style="margin-top:16px;">O passo a passo simples para tirar o seu perfil do zero e fazer ele trazer clientes de verdade para você, sem complicação.</p></div></div>
-  <div class="mg rv">
-    <div class="mc">
-      <div class="mle">S</div>
-      <div class="mti"><span class="highlight">S</span>incero</div>
-      <div class="msu">Sendo você de verdade</div>
-      <div class="mde">
-        <p><strong>Sem encenação:</strong> Mostramos o seu melhor lado (ou o da sua empresa) sem precisar criar um personagem ou seguir tendências que não combinam com você.</p>
-        <p><strong>Confiança de cara:</strong> Estruturamos o seu perfil com vídeos e conteúdos reais para que as pessoas batam o olho e já sintam confiança no seu trabalho logo de primeira.</p>
-        <p><strong>Valorização imediata:</strong> O cliente vai perceber o quanto você é bom no que faz, antes mesmo de você precisar oferecer qualquer coisa.</p>
-      </div>
+  <section class="serve caixa">
+    <div>
+      <h2>É para você se</h2>
+      <ul class="linhas">
+        <li><span>seu negócio já funciona e você quer que mais gente descubra;</span></li>
+        <li><span>você topa aparecer, ou colocar alguém da equipe para aparecer;</span></li>
+        <li><span>você prefere três posts com motivo a sete por obrigação.</span></li>
+      </ul>
     </div>
-    <div class="mc">
-      <div class="mle">E</div>
-      <div class="mti"><span class="highlight">E</span>stratégico</div>
-      <div class="msu">Postar com propósito</div>
-      <div class="mde">
-        <p><strong>Nada de postar por postar:</strong> Esqueça essa história de fazer conteúdo aleatório e "torcer para dar certo". Cada post, cada vídeo e cada texto vai ter um objetivo claro para o seu negócio.</p>
-        <p><strong>Sem achismos:</strong> Analisamos os números por trás do seu perfil para entender exatamente o que o seu cliente quer ver e comprar.</p>
-        <p><strong>Funil bem definido:</strong> Vamos arrumar a casa para que a pessoa chegue no seu perfil, entenda rápido o que você resolve e sinta vontade de chamar no direct.</p>
-      </div>
+    <div>
+      <h2>Não é para você se</h2>
+      <ul class="linhas">
+        <li><span>você quer seguidor de qualquer jeito;</span></li>
+        <li><span>você procura promessa de dinheiro rápido;</span></li>
+        <li><span>você quer sumir do processo e só receber arte pronta.</span></li>
+      </ul>
     </div>
-    <div class="mc">
-      <div class="mle">R</div>
-      <div class="mti"><span class="highlight">R</span>entável</div>
-      <div class="msu">Dinheiro no bolso</div>
-      <div class="mde">
-        <p><strong>Filtro anti-curioso:</strong> Ajustamos a sua comunicação para afastar quem só quer dica de graça e começar a atrair quem quer (e tem como) pagar pelo seu serviço.</p>
-        <p><strong>Curtida não paga boleto:</strong> O nosso foco não é só ganhar seguidor, é transformar quem te acompanha em contratos fechados.</p>
-        <p><strong>Vendas todos os meses:</strong> O objetivo final é criar uma maquininha rodando para você, trazendo clientes com frequência para você ter paz e previsibilidade.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec sa" id="servicos">
-  <div class="stop rv"><div><h2 class="sh">Dois caminhos para<br><span class="em">vender mais.</span></h2></div><p class="sd">Escolha onde você está agora. Os dois levam ao mesmo lugar: <strong>mais clientes, mais contratos, mais receita.</strong></p></div>
-  <div class="svg">
-    <div class="sv rv d1">
-      <div class="svh"><div class="svhg">Estratégia</div><div class="svt">Estratégia +<br>Posicionamento</div></div>
-      <div class="svb">
-        <p class="svd">Entendemos sua situação sem filtro. Você sai com posicionamento único, calendário editorial completo e conteúdo pronto para atrair o cliente certo amanhã.</p>
-        <div class="svil"><div class="svit"><div class="svdt"></div>Diagnóstico: onde você está perdendo venda agora</div><div class="svit"><div class="svdt"></div>Posicionamento único você vira referência no nicho</div><div class="svit"><div class="svdt"></div>Calendário 8 semanas 30 ideias prontas para publicar</div><div class="svit"><div class="svdt"></div>3 roteiros prontos para gravar e publicar agora</div><div class="svit"><div class="svdt"></div>1 mentoria ao vivo para alinhar tudo</div></div>
-        <div class="svf"><div class="svpr">R$ 587 <small>/ único</small></div><button class="bsv">Criar minha estratégia</button></div>
-      </div>
+  <section class="duvidas caixa" id="duvidas">
+    <h2>Antes de você perguntar</h2>
+    <div class="linhas">
+      <details><summary>Preciso postar todo dia?</summary><p>Não. A quantidade sai do tempo que você tem. É melhor manter três posts por semana do que fazer trinta num mês e sumir no outro.</p></details>
+      <details><summary>Tenho vergonha de gravar. E agora?</summary><p>Quase todo mundo tem no começo. Você recebe o roteiro, eu dirijo a gravação e a gente começa pelo que você já explica no balcão todo dia.</p></details>
+      <details><summary>Em quanto tempo dá resultado?</summary><p>Depende do negócio, da cidade e de onde o perfil está hoje. Não prometo prazo. Mostro todo mês o que mudou e o que vamos ajustar.</p></details>
+      <details><summary>Quanto custa?</summary><p>O plano é feito para cada empresa. Depois da primeira conversa você recebe uma proposta com as entregas e o investimento.</p></details>
+      <details><summary>Vocês também fazem site e anúncio?</summary><p>Sim. O método é a parte de conteúdo da KyB. Os outros serviços estão no <a href="https://kyb-oficial.vercel.app">site da KyB</a>.</p></details>
     </div>
-    <div class="sv rv d2">
-      <div class="svh" style="background:linear-gradient(145deg,#180810,#260f1c);"><div class="svhg">UGC</div><div class="svt">Gestão de Criadores<br>e Estratégia UGC</div></div>
-      <div class="svb">
-        <p class="svd">Não entregamos apenas vídeos, construímos o ecossistema de influência da sua marca. Analisamos o histórico e a identidade da sua empresa para criar a estratégia perfeita de conteúdo. A KyB gerencia toda a comunicação, roteirização e curadoria dos criadores ideais para falar com o seu público, garantindo que cada vídeo postado tenha um objetivo claro de conversão.</p>
-        <div class="svil"><div class="svit"><div class="svdt"></div>Auditoria de marca e análise de dados de campanhas anteriores</div><div class="svit"><div class="svdt"></div>Desenvolvimento da estratégia narrativa para formato UGC</div><div class="svit"><div class="svdt"></div>Curadoria, recrutamento e gestão completa dos influenciadores/creators</div><div class="svit"><div class="svdt"></div>Supervisão de roteiros para garantir alinhamento com a marca</div><div class="svit"><div class="svdt"></div>Análise de métricas contínua para otimização do conteúdo</div></div>
-        <div class="svf"><div class="svpr">R$ 1.187 <small>/ mês</small></div><button class="bsv">Escalar com UGC →</button></div>
-      </div>
+  </section>
+
+  <section class="comecar" id="comecar">
+    <div class="caixa">
+      <h2>O próximo cliente vai olhar o seu perfil antes de chamar.</h2>
+      <p>O que ele vai encontrar? Me manda o seu @ e a gente começa por aí.</p>
+      <form id="form">
+        <label for="arroba">O @ da sua empresa</label>
+        <div><input id="arroba" type="text" maxlength="60" placeholder="@suaempresa" autocapitalize="none" autocomplete="off" spellcheck="false"><button class="botao claro">Enviar no WhatsApp</button></div>
+      </form>
+      <p class="nota">Abre o WhatsApp com a mensagem pronta. Você fala direto com a Karen.</p>
     </div>
-
-  </div>
-  <div style="display: flex; justify-content: center; width: 100%; margin-top: 5rem; margin-bottom: 2rem;"><div class="ey rv" style="margin-bottom: 0;">Temos outras opções para você</div></div>
-  <div class="cg" style="margin-top: 0;">
-    <div class="cp2 rv d1"><span class="cico">🎥</span><div class="cti">Captação</div><div class="csu">Conteúdo que posiciona</div><div class="cde" style="text-align: left;">Produção profissional que eleva sua marca. Roteiro, gravação e edição com identidade.</div></div>
-    <div class="cp2 rv d2"><span class="cico">💰</span><div class="cti">Tráfego Pago</div><div class="csu">Mais clientes todo dia</div><div class="cde" style="text-align: left;">Meta Ads e Google Ads que trazem o cliente certo. Não só cliques que não convertem.</div></div>
-    <div class="cp2 rv d3"><span class="cico">🌐</span><div class="cti">Sites</div><div class="csu">Que fecham contratos</div><div class="cde" style="text-align: left;">Sites que transformam visitantes em clientes pagantes. Design a serviço da venda.</div></div>
-    <div class="cp2 rv d4"><span class="cico">✉️</span><div class="cti">Email Marketing</div><div class="csu">Base que vira receita</div><div class="cde" style="text-align: left;">Sua lista se transforma em faturamento. Estratégias que fidelizam e vendem.</div></div>
-  </div>
-</section>
-
-<section class="ctas" id="contato">
-  <div class="ctabg">.com</div>
-  <div class="ctai rv">
-    <div class="ctae">Próximo passo</div>
-    <h2 class="ctah">Transforme sua audiência em<br><span class="em">.contratos fechados.</span></h2>
-    <p class="ctasub" style="margin-bottom: 3rem;">Vamos conversar sobre como fazer você vender mais agora.</p>
-    <div class="fln" style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; max-width: 350px; margin: 0 auto;">
-      <a href="https://instagram.com/karenbrasil.co" target="_blank" class="contact-link">
-        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
-        <span class="contact-text">Karen Brasil</span>
-      </a>
-      <a href="https://wa.me/5585998370928?text=Oi%20Karen%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20KyB" target="_blank" class="contact-link">
-        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 00-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
-        <span class="contact-text">WhatsApp</span>
-      </a>
-      <a onclick="navigator.clipboard.writeText('karenbrasilcreator@gmail.com'); this.querySelector('.contact-text').innerHTML='E-mail copiado! ✅'; setTimeout(() => this.querySelector('.contact-text').innerHTML='karenbrasilcreator@gmail.com', 2000);" class="contact-link" style="cursor: pointer;">
-        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg></div>
-        <span class="contact-text">karenbrasilcreator@gmail.com</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-wrap" style="justify-content: center;">
-    <div class="fcp" style="text-align: center;">© 2026 Todos os direitos reservados</div>
-  </div>
+  </section>
+</main>
+<footer class="caixa rodape">
+  <p>Método SER.com, da KyB</p>
+  <nav aria-label="Rodapé"><a href="https://kyb-oficial.vercel.app">Site da KyB</a><a href="https://www.instagram.com/kyb.lab/" target="_blank" rel="noopener">@kyb.lab</a><a href="https://wa.me/5585998370928" target="_blank" rel="noopener">(85) 99837-0928</a></nav>
 </footer>
-
-<script>
-const html=document.documentElement,mb=document.getElementById('mb'),mi=document.getElementById('mico');
-function st(d){html.setAttribute('data-theme',d?'dark':'light');mi.textContent=d?'🌙':'☀️';localStorage.setItem('kyb-t',d?'dark':'light');}
-if(localStorage.getItem('kyb-t')==='dark')st(true);
-mb.addEventListener('click',()=>st(html.getAttribute('data-theme')!=='dark'));
-const hdr=document.getElementById('hdr');
-window.addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>20),{passive:true});
-const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-
-// Benefit Card rotation (Roulette Transparent)
-const cards=document.querySelectorAll('.benefit-card');
-if(cards.length>0){
-  let cur=0;
-  function updateCards() {
-    cards.forEach((c, i) => {
-      c.className = 'benefit-card';
-      if (i === cur) c.classList.add('active');
-      else if (i === (cur - 1 + cards.length) % cards.length) c.classList.add('prev');
-      else if (i === (cur + 1) % cards.length) c.classList.add('next');
-      else if (i === (cur - 2 + cards.length) % cards.length) c.classList.add('hidden-top');
-      else c.classList.add('hidden-bottom');
-    });
-  }
-  updateCards();
-  setInterval(() => {
-    cur = (cur + 1) % cards.length;
-    updateCards();
-  }, 3000);
-}
-</script>
+<script src="movimento.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
