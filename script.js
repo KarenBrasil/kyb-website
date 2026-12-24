@@ -46,18 +46,15 @@ escolher(ramos.querySelector('button'));
 new ResizeObserver(posicionar).observe(ramos);
 document.fonts.ready.then(posicionar);
 
-// A frase no meio da tela fica em destaque; a letra gigante troca com o texto ao lado.
+// A frase no meio da tela fica em destaque; as outras ficam mais claras.
 const perto = (els, h) => els.reduce((m, el, i) => {
   const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - h * .5);
   return d < m[1] ? [i, d] : m;
 }, [0, Infinity])[0];
 const frases = [...document.querySelectorAll('.dores li')];
-const textos = [...document.querySelectorAll('.ser article')];
-const fita = document.querySelector('.letra-fita');
 aoRolar((h) => {
   const f = perto(frases, h);
   frases.forEach((li, i) => li.classList.toggle('agora', i === f));
-  fita.style.setProperty('--n', perto(textos, h));
 });
 
 document.getElementById('form').addEventListener('submit', (e) => {
