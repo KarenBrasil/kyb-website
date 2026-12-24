@@ -70,12 +70,13 @@ if (!calmo) {
     palcoCel.dataset.p = n;
     passos.forEach((p, i) => p.classList.toggle('ativo', i === n));
   });
-  const painel = document.querySelector('.painel');
-  aoRolar((h) => {
-    const r = painel.getBoundingClientRect();
-    const k = Math.min(limite((h - r.top) / (h * .75)), limite(r.bottom / (h * .75)));
-    painel.style.setProperty('--fecha', (1 - k * (2 - k)).toFixed(3));
-  });
+  // As camadas das bordas deslizam em sentidos opostos conforme a rolagem.
+  const bordas = [...document.querySelectorAll('.borda')];
+  aoRolar((h) => bordas.forEach((b) => {
+    const r = b.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < h) b.style.setProperty('--x', ((r.top / h) * 2 - 1).toFixed(3));
+  }));
+
   const capa = document.querySelector('.capa-m');
   aoRolar((h) => { if (scrollY < h * 1.3) capa.style.setProperty('--r', (scrollY / h).toFixed(3)); });
 }
