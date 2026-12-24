@@ -48,14 +48,26 @@ document.fonts.ready.then(posicionar);
 // Um post se transforma conforme a pessoa rola: sem método, sincero, estratégico, rentável.
 const cena = document.querySelector('.transforma-grade');
 const passos = [...cena.querySelectorAll('.cena-passo')];
+const palcoCel = cena.querySelector('.palco-celular');
+// No celular, cada letra tem o seu telefone inteiro: ele chega como estava antes e se transforma na frente da pessoa.
+passos.forEach((p, n) => {
+  const c = document.createElement('div');
+  c.className = 'cena-celular'; c.dataset.p = n; c.setAttribute('aria-hidden', 'true');
+  c.append(palcoCel.querySelector('.celular').cloneNode(true));
+  p.append(c);
+  if (calmo) return;
+  c.dataset.p = Math.max(n - 1, 0);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { p.classList.add('chegou'); o.disconnect(); } }, { rootMargin: '99999px 0px -12% 0px' }).observe(p);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setTimeout(() => { c.dataset.p = n; }, 450); o.disconnect(); } }, { threshold: .55 }).observe(c);
+});
 if (!calmo) {
   aoRolar((h) => {
     const linha = h * (innerWidth > 900 ? .6 : .82);
     let n = 0;
     passos.forEach((p, i) => { if (p.getBoundingClientRect().top < linha) n = i; });
-    if (cena.dataset.p === String(n) && cena.dataset.vivo) return;
+    if (palcoCel.dataset.p === String(n) && cena.dataset.vivo) return;
     cena.dataset.vivo = 1;
-    cena.dataset.p = n;
+    palcoCel.dataset.p = n;
     passos.forEach((p, i) => p.classList.toggle('ativo', i === n));
   });
   const painel = document.querySelector('.painel');
