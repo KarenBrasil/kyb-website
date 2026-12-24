@@ -70,11 +70,11 @@ if (!calmo) {
     palcoCel.dataset.p = n;
     passos.forEach((p, i) => p.classList.toggle('ativo', i === n));
   });
-  // As camadas das bordas deslizam em sentidos opostos conforme a rolagem.
-  const bordas = [...document.querySelectorAll('.borda')];
-  aoRolar((h) => bordas.forEach((b) => {
-    const r = b.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < h) b.style.setProperty('--x', ((r.top / h) * 2 - 1).toFixed(3));
+  // Cada divisor muda de forma conforme atravessa a tela.
+  const cortes = [...document.querySelectorAll('.corte')];
+  aoRolar((h) => cortes.forEach((c) => {
+    const r = c.getBoundingClientRect();
+    if (r.bottom > -50 && r.top < h + 50) c.style.setProperty('--p', limite((h - r.top) / (h * .8)).toFixed(3));
   }));
 
   const capa = document.querySelector('.capa-m');

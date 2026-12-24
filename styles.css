@@ -2,7 +2,7 @@
 @font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --tinta: #111111; --papel: #ffffff; --vinho: #8e0d3c; --preto: #111; --pedra: #fff0f0; --linha: #eadfe2; --apagado: #5c565b; --groselha: #1d1842; --vinho-escuro: #6d082d;
+  --tinta: #111111; --papel: #ffffff; --vinho: #8e0d3c; --preto: #111; --claro: #fff4f4; --pedra: #fff0f0; --linha: #eadfe2; --apagado: #5c565b; --groselha: #1d1842; --vinho-escuro: #6d082d;
   --rosa: #fda1a2; --foto: #080807;
   --mola: cubic-bezier(.32, .72, 0, 1); --saida: cubic-bezier(.16, 1, .3, 1);
   --respiro: clamp(64px, 7.5vw, 116px);
@@ -313,7 +313,12 @@ fieldset { border: 0; padding: 0; min-width: 0; } legend { width: 100%; font: 70
 .botao { background: var(--vinho); color: #fff; } .botao:hover { background: #6d082d; }
 .celular { text-align: left; }
 
-/* Divisor: borda irregular em três camadas, que se movem um pouco com a rolagem. */
-.borda { display: block; width: 100%; height: clamp(76px, 10vw, 160px); margin-bottom: -1px; overflow: hidden; } .borda.vira { margin: -1px 0 0; transform: scaleY(-1); } .borda path { transform: translateX(calc(var(--x, 0) * var(--k) * 46px)); }
+/* Divisores: um formato para cada passagem, sempre em uma cor só. --p vai de 0 a 1 com a rolagem. */
+.corte { position: relative; display: flex; height: clamp(80px, 11vw, 170px); margin-bottom: -1px; overflow: clip; } .corte i { flex: 1; background: var(--cor); }
+.arco { background: var(--cor); clip-path: ellipse(calc(52% + var(--p, .3) * 70%) 100% at 50% 100%); } .arco.vira { margin: -1px 0 0; clip-path: ellipse(calc(122% - var(--p, .5) * 70%) 100% at 50% 0); }
+.faixas-finas { flex-direction: column; margin: -1px 0 0; } .faixas-finas i { transform-origin: 50% 0; transform: scaleY(calc(var(--h) * (1.06 - var(--p, .3) * .55))); } .faixas-finas i:first-child { transform: none; margin-bottom: -1px; }
+.degrade { background: linear-gradient(#fff, var(--cor)); } .degrade.vira { margin: 0 0 -1px; background: linear-gradient(var(--cor), #fff); }
+.diagonal { background: var(--cor); clip-path: polygon(0 calc(100% - var(--p, .5) * 60%), 100% 0, 100% 100%, 0 100%); }
+.escada { align-items: end; } .escada i { height: calc(var(--h) * 100%); margin-right: -1px; transform-origin: 50% 100%; transform: scaleY(calc(.25 + var(--p, 1) * .75)); }
 /* Gráfico em um cartão só dele; o texto fica solto embaixo. */
 .etapas { gap: 28px; } .etapas .cartao { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; } .etapas .mini { border: 1px solid var(--linha); border-radius: 20px; background: #fff; box-shadow: 0 18px 34px -26px rgb(17 17 17 / .4); } .etapas .cartao h3 { margin: 26px 0 8px; font-size: 21px; } .etapas .cartao > p { margin-inline: 0; } .etapas .cartao > .mini { margin: 0; } @media (max-width: 900px) { .etapas { gap: 48px; } }
