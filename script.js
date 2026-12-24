@@ -2,7 +2,7 @@
 const TRABALHO = ['Para acharem você', 'Para confiarem em você', 'Para chamarem você'];
 const DIAS = ['Segunda', 'Quarta', 'Sexta'];
 const RAMOS = {
-  Clínica: ['Três sinais de que não dá mais para adiar a consulta', 'Como é a primeira consulta aqui, do começo ao fim', 'O que perguntar antes de escolher onde se tratar'],
+  Nutrição: ['3 erros no café da manhã que dão fome antes do almoço', 'Como é a primeira consulta, do começo ao fim', 'O que perguntar antes de escolher quem cuida da sua alimentação'],
   Salão: ['O corte que mais pedem e para quem ele não combina', 'Um atendimento inteiro, sem cortes, com a conversa junto', 'Como escolher o horário para sair pronta para o evento'],
   Restaurante: ['O prato que quase saiu do cardápio e hoje é o mais pedido', 'Seis da manhã na cozinha, antes de abrir', 'Quanto pedir para quatro pessoas sem sobrar nem faltar'],
   Loja: ['O erro que faz a roupa boa parecer barata', 'Por que eu devolvi metade desta coleção ao fornecedor', 'Três looks com a mesma peça, em tamanhos diferentes'],
