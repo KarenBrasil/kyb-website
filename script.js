@@ -31,12 +31,11 @@ function escolher(b) {
   const antes = posts.offsetHeight;
   posts.replaceChildren(...RAMOS[b.textContent].map((texto, i) => {
     const li = document.createElement('li');
-    const dia = document.createElement('i'); dia.textContent = DIAS[i];
-    const caixa = document.createElement('div');
+    const dia = document.createElement('span'); dia.textContent = DIAS[i];
     const t = document.createElement('b'); t.textContent = texto;
-    const s = document.createElement('span'); s.textContent = TRABALHO[i];
-    caixa.append(t, s); li.append(dia, caixa);
-    if (!primeira && !calmo) caixa.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    const p = document.createElement('small'); p.textContent = TRABALHO[i];
+    li.append(dia, t, p);
+    if (!primeira && !calmo) li.animate([{ opacity: 0, transform: 'translateY(30px) rotate(1.5deg)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
     return li;
   }));
   const depois = posts.offsetHeight;
@@ -46,16 +45,28 @@ escolher(ramos.querySelector('button'));
 new ResizeObserver(posicionar).observe(ramos);
 document.fonts.ready.then(posicionar);
 
-// A frase no meio da tela fica em destaque; as outras ficam mais claras.
-const perto = (els, h) => els.reduce((m, el, i) => {
-  const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - h * .5);
-  return d < m[1] ? [i, d] : m;
-}, [0, Infinity])[0];
-const frases = [...document.querySelectorAll('.dores li')];
-aoRolar((h) => {
-  const f = perto(frases, h);
-  frases.forEach((li, i) => li.classList.toggle('agora', i === f));
-});
+// Um post se transforma conforme a pessoa rola: sem método, sincero, estratégico, rentável.
+const cena = document.querySelector('.transforma-grade');
+const passos = [...cena.querySelectorAll('.cena-passo')];
+if (!calmo) {
+  aoRolar((h) => {
+    const linha = h * (innerWidth > 900 ? .6 : .82);
+    let n = 0;
+    passos.forEach((p, i) => { if (p.getBoundingClientRect().top < linha) n = i; });
+    if (cena.dataset.p === String(n) && cena.dataset.vivo) return;
+    cena.dataset.vivo = 1;
+    cena.dataset.p = n;
+    passos.forEach((p, i) => p.classList.toggle('ativo', i === n));
+  });
+  const painel = document.querySelector('.painel');
+  aoRolar((h) => {
+    const r = painel.getBoundingClientRect();
+    const k = Math.min(limite((h - r.top) / (h * .75)), limite(r.bottom / (h * .75)));
+    painel.style.setProperty('--fecha', (1 - k * (2 - k)).toFixed(3));
+  });
+  const capa = document.querySelector('.capa-m');
+  aoRolar((h) => { if (scrollY < h * 1.3) capa.style.setProperty('--r', (scrollY / h).toFixed(3)); });
+}
 
 document.getElementById('form').addEventListener('submit', (e) => {
   e.preventDefault();
