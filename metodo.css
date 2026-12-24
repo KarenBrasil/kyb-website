@@ -30,3 +30,8 @@
 }
 @media (max-width: 760px) { #posts { grid-template-columns: minmax(0, 1fr); gap: 12px; } #posts li { aspect-ratio: auto; min-height: 190px; padding: 22px; } .serve-m > div { grid-template-columns: minmax(0, 1fr); } .ramos button { padding: 0 15px; } #form { flex-direction: column; } #form input { width: 100%; } .falas li { font-size: 16px; } }
 @media (min-width: 901px) { .capa-grade { grid-template-rows: 100%; } .muro { height: calc(100% + 160px); min-height: 0; } }
+
+/* Cards com gráfico, menores */
+.etapas { max-width: 900px; margin-inline: auto; gap: 16px; } .etapas .cartao { padding-bottom: 20px; font-size: 15px; } .etapas .cartao h3 { margin: 18px 20px 6px; font-size: 18px; } .etapas .cartao > p { margin-inline: 20px; } .etapas .mini { height: 154px; padding: 16px 20px 12px; font-size: 12px; } .etapas .mini > p:first-child { font-size: 13px; } .etapas .agenda-mes { gap: 6px; } .etapas .agenda-mes li { font-size: 11px; gap: 1px; } .etapas .agenda-mes .hoje { border-radius: 7px; } .etapas .origem i { height: 8px; } .etapas .rel b { right: 20px; top: 16px; } .etapas .recebe::before { height: 12px; } .etapas .recebe b { padding-top: 12px; font-size: 13px; }
+@media (max-width: 900px) { .etapas { max-width: 380px; } }
+.etapas .roteiro div { padding-top: 5px; line-height: 1.3; }
